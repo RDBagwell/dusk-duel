@@ -24,8 +24,11 @@ export default defineConfig({
     },
     // Online tests: a build that talks to a local matchmaking server
     // (npm run build:e2e), and that server, accepting only that origin.
+    // --bypass-lock: since Vite 8.4 a second `vite preview` of the same
+    // project refuses to start while the one on 4173 runs; this one serves
+    // a different build (dist-e2e) on purpose.
     {
-      command: 'npx vite preview --outDir dist-e2e --port 4174 --strictPort',
+      command: 'npx vite preview --outDir dist-e2e --port 4174 --strictPort --bypass-lock',
       url: 'http://localhost:4174/',
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
